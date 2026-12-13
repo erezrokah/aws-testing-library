@@ -5,7 +5,7 @@ import cloudwatch from './cloudwatch';
 
 jest.mock('../utils/cloudwatch');
 jest.mock('./utils', () => {
-  return { wrapWithRetries: jest.fn((f) => f) };
+  return { wrapWithRetryUntilPass: jest.fn((f) => f) };
 });
 
 jest.spyOn(Date, 'parse').mockImplementation(() => 12 * 60 * 60 * 1000);
@@ -35,7 +35,7 @@ describe('cloudwatch', () => {
     test('should throw error on filterLogEvents error', async () => {
       const { verifyProps } = require('../common');
       const { filterLogEvents } = require('../utils/cloudwatch');
-      const { wrapWithRetries } = require('./utils');
+      const { wrapWithRetryUntilPass } = require('./utils');
 
       const error = new Error('Unknown error');
       filterLogEvents.mockReturnValue(Promise.reject(error));
@@ -64,7 +64,7 @@ describe('cloudwatch', () => {
         startTime,
         pattern,
       );
-      expect(wrapWithRetries).toHaveBeenCalledTimes(1);
+      expect(wrapWithRetryUntilPass).toHaveBeenCalledTimes(1);
     });
 
     test('startTime should be defaulted when not passed in', async () => {

@@ -121,7 +121,7 @@ describe('utils', () => {
       const expectedResult = { pass: true, message: () => '' };
       toWrap.mockReturnValue(Promise.resolve(expectedResult));
 
-      const matcherUtils = {} as jest.MatcherUtils;
+      const matcherUtils = {} as unknown as jest.MatcherUtils;
 
       const props = { region: 'region' } as ICommonProps;
       const key = 'key';
@@ -150,7 +150,7 @@ describe('utils', () => {
       const expectedResult = { pass: false, message: () => '' };
       toWrap.mockReturnValue(Promise.resolve(expectedResult));
 
-      const matcherUtils = {} as jest.MatcherUtils;
+      const matcherUtils = {} as unknown as jest.MatcherUtils;
 
       const props = { timeout: 1001, pollEvery: 250 } as ICommonProps;
       const key = 'key';
@@ -165,40 +165,42 @@ describe('utils', () => {
       expect(sleep).toHaveBeenCalledWith(props.pollEvery);
     });
 
-    test('should retry twice, { pass: false, isNot: false } => { pass: true, isNot: false }', async () => {
-      const { sleep } = require('../common');
+    [false, true].forEach((isNot) => {
+      test(`should retry until pass === true, isNot === ${isNot}`, async () => {
+        const { sleep } = require('../common');
 
-      const mockedNow = jest.fn();
-      Date.now = mockedNow;
-      mockedNow.mockReturnValueOnce(0);
-      mockedNow.mockReturnValueOnce(250);
-      mockedNow.mockReturnValueOnce(500);
+        const mockedNow = jest.fn();
+        Date.now = mockedNow;
+        mockedNow.mockReturnValueOnce(0);
+        mockedNow.mockReturnValueOnce(250);
+        mockedNow.mockReturnValueOnce(500);
 
-      const toWrap = jest.fn();
-      // first attempt returns pass === false
-      toWrap.mockReturnValueOnce(
-        Promise.resolve({ pass: false, message: () => '' }),
-      );
+        const toWrap = jest.fn();
+        // first attempt returns pass === false
+        toWrap.mockReturnValueOnce(
+          Promise.resolve({ pass: false, message: () => '' }),
+        );
 
-      // second attempt returns pass === true
-      const expectedResult = { pass: true, message: () => '' };
-      toWrap.mockReturnValueOnce(Promise.resolve(expectedResult));
+        // second attempt returns pass === true
+        const expectedResult = { pass: true, message: () => '' };
+        toWrap.mockReturnValueOnce(Promise.resolve(expectedResult));
 
-      const matcherUtils = {
-        isNot: false,
-      } as jest.MatcherUtils;
+        const matcherUtils = {
+          isNot,
+        } as unknown as jest.MatcherUtils;
 
-      const props = {} as ICommonProps;
-      const key = 'key';
+        const props = {} as ICommonProps;
+        const key = 'key';
 
-      const wrapped = wrapWithRetryUntilPass(toWrap);
-      const result = await wrapped.bind(matcherUtils)(props, key);
+        const wrapped = wrapWithRetryUntilPass(toWrap);
+        const result = await wrapped.bind(matcherUtils)(props, key);
 
-      expect(toWrap).toHaveBeenCalledTimes(2);
-      expect(toWrap).toHaveBeenCalledWith(props, key);
-      expect(result).toBe(expectedResult);
-      expect(sleep).toHaveBeenCalledTimes(1);
-      expect(sleep).toHaveBeenCalledWith(500); // default pollEvery
+        expect(toWrap).toHaveBeenCalledTimes(2);
+        expect(toWrap).toHaveBeenCalledWith(props, key);
+        expect(result).toBe(expectedResult);
+        expect(sleep).toHaveBeenCalledTimes(1);
+        expect(sleep).toHaveBeenCalledWith(500); // default pollEvery
+      });
     });
   });
 });

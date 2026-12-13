@@ -102,6 +102,8 @@ await expect({
 );
 ```
 
+> Logs can take a while to reach CloudWatch, so `.to.not.have.log()` waits for the full `timeout` before passing. Increase `timeout` if your logs take longer than the default to arrive, otherwise the assertion can pass before the log shows up. Your test runner timeout must be longer than `timeout` (for example, Mocha defaults to 2 seconds)
+
 ### `to.be.atState()`
 
 Asserts a state machine current state

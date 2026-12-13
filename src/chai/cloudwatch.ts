@@ -1,7 +1,7 @@
 import { epochDateMinusHours, verifyProps } from '../common';
 import { expectedProps, ICloudwatchProps } from '../common/cloudwatch';
 import { filterLogEvents, getLogGroupName } from '../utils/cloudwatch';
-import { wrapWithRetries } from './utils';
+import { wrapWithRetryUntilPass } from './utils';
 
 const attemptCloudwatch = async function (this: any, pattern: string) {
   const props = this._obj as ICloudwatchProps;
@@ -33,7 +33,7 @@ const attemptCloudwatch = async function (this: any, pattern: string) {
 
 const cloudwatch = (chai: any) => {
   chai.Assertion.addMethod('log', async function (this: any, pattern: string) {
-    const wrapped = wrapWithRetries(attemptCloudwatch);
+    const wrapped = wrapWithRetryUntilPass(attemptCloudwatch);
     const { pass, message, negateMessage } = await wrapped.apply(this, [
       pattern,
     ]);

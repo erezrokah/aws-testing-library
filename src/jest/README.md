@@ -106,6 +106,8 @@ await expect({
 );
 ```
 
+> Logs can take a while to reach CloudWatch, so `.not.toHaveLog()` waits for the full `timeout` before passing. Increase `timeout` if your logs take longer than the default to arrive, otherwise the assertion can pass before the log shows up
+
 [See complete example](https://github.com/erezrokah/hello-retail/blob/master/e2eTests/src/sendUserLogin.test.ts)
 
 ### `toBeAtState()`

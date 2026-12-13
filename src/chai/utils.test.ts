@@ -1,5 +1,5 @@
 import { ICommonProps } from '../common';
-import { wrapWithRetries } from './utils';
+import { wrapWithRetries, wrapWithRetryUntilPass } from './utils';
 
 jest.mock('../common');
 
@@ -111,6 +111,72 @@ describe('utils', () => {
       expect(result).toBe(expectedResult);
       expect(sleep).toHaveBeenCalledTimes(1);
       expect(sleep).toHaveBeenCalledWith(500); // default pollEvery
+    });
+  });
+
+  describe('wrapWithRetryUntilPass', () => {
+    const key = 'key';
+
+    beforeEach(() => {
+      jest.clearAllMocks();
+    });
+
+    [false, true].forEach((negate) => {
+      test(`should not retry on pass === true, negate === ${negate}`, async () => {
+        const expectedResult = { pass: true, message: '', negateMessage: '' };
+        const toWrap = jest.fn().mockResolvedValue(expectedResult);
+        const context = { __flags: { negate }, _obj: { region: 'region' } };
+
+        const result = await wrapWithRetryUntilPass(toWrap).bind(context)(key);
+
+        expect(toWrap).toHaveBeenCalledTimes(1);
+        expect(toWrap).toHaveBeenCalledWith(key);
+        expect(result).toBe(expectedResult);
+      });
+
+      test(`should exhaust timeout on pass === false, negate === ${negate}`, async () => {
+        const { sleep } = require('../common');
+
+        const mockedNow = jest.fn();
+        Date.now = mockedNow;
+        [0, 250, 500, 750, 1000, 1250].forEach((now) =>
+          mockedNow.mockReturnValueOnce(now),
+        );
+
+        const expectedResult = { pass: false, message: '', negateMessage: '' };
+        const toWrap = jest.fn().mockResolvedValue(expectedResult);
+        const props = { timeout: 1001, pollEvery: 250 };
+        const context = { __flags: { negate }, _obj: props };
+
+        const result = await wrapWithRetryUntilPass(toWrap).bind(context)(key);
+
+        expect(toWrap).toHaveBeenCalledTimes(5);
+        expect(result).toBe(expectedResult);
+        expect(sleep).toHaveBeenCalledTimes(4);
+        expect(sleep).toHaveBeenCalledWith(props.pollEvery);
+      });
+
+      test(`should retry until pass === true, negate === ${negate}`, async () => {
+        const { sleep } = require('../common');
+
+        const mockedNow = jest.fn();
+        Date.now = mockedNow;
+        [0, 250, 500].forEach((now) => mockedNow.mockReturnValueOnce(now));
+
+        const expectedResult = { pass: true, message: '', negateMessage: '' };
+        const toWrap = jest
+          .fn()
+          .mockResolvedValueOnce({ pass: false })
+          .mockResolvedValueOnce(expectedResult);
+        const context = { __flags: { negate }, _obj: {} };
+
+        const result = await wrapWithRetryUntilPass(toWrap).bind(context)(key);
+
+        expect(toWrap).toHaveBeenCalledTimes(2);
+        expect(result).toBe(expectedResult);
+        expect(sleep).toHaveBeenCalledTimes(1);
+        expect(sleep).toHaveBeenCalledWith(500); // default pollEvery
+      });
     });
   });
 });
