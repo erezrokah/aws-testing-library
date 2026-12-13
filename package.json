@@ -64,7 +64,6 @@
   "dependencies": {
     "aws-sdk": "^2.678.0",
     "axios": "^1.0.0",
-    "filter-obj": "^3.0.0",
     "jest-diff": "^29.0.0"
   },
   "engines": {

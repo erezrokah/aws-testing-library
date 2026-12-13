@@ -1,5 +1,5 @@
 /* eslint-env node */
-const esModules = ['filter-obj', 'chai'].join('|');
+const esModules = ['chai'].join('|');
 
 module.exports = {
   roots: ['<rootDir>/src'],
