@@ -1,4 +1,3 @@
-import filterObject from 'filter-obj';
 import { AttributeMap } from 'aws-sdk/clients/dynamodb';
 import { ICommonProps } from './';
 
@@ -12,7 +11,9 @@ export const removeKeysFromItemForNonStrictComparison = (
   received: AttributeMap,
   expected: AttributeMap,
 ) => {
-  return filterObject(received, (key) =>
-    Object.prototype.hasOwnProperty.call(expected, key),
+  return Object.fromEntries(
+    Object.entries(received).filter(([key]) =>
+      Object.prototype.hasOwnProperty.call(expected, key),
+    ),
   );
 };
