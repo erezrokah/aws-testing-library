@@ -11,16 +11,22 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    name: test (${{ matrix.os }}, ${{ matrix.node-label }})
 
     strategy:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-        node-version: ['12.20.0', 'lts/*']
+        node-version: ['24', 'lts/*']
+        include:
+          - node-version: '24'
+            node-label: pinned
+          - node-version: 'lts/*'
+            node-label: lts
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -43,19 +49,3 @@ jobs:
       - name: Report Tests Coverage
         run: npm run coverage
 
-      - name: Coveralls
-        uses: coverallsapp/github-action@master
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          flag-name: run-${{ matrix.os }}-node-${{ matrix.node-version }}
-          parallel: true
-
-  finish:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Coveralls Finished
-        uses: coverallsapp/github-action@master
-        with:
-          github-token: ${{ secrets.github_token }}
-          parallel-finished: true

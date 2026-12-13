@@ -1,11 +1,111 @@
 # Changelog
 
+## [4.0.7](https://github.com/erezrokah/aws-testing-library/compare/v4.0.6...v4.0.7) (2026-04-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1328.0 ([#778](https://github.com/erezrokah/aws-testing-library/issues/778)) ([d8277b3](https://github.com/erezrokah/aws-testing-library/commit/d8277b31bbdd6b3671f053c6b71d5cfaae8d295b))
+* **deps:** update dependency aws-sdk to v2.1399.0 ([#803](https://github.com/erezrokah/aws-testing-library/issues/803)) ([78af175](https://github.com/erezrokah/aws-testing-library/commit/78af175ccf63a2c7e82c9e773cc43cc363da8cea))
+* **deps:** update dependency aws-sdk to v2.1409.0 ([#810](https://github.com/erezrokah/aws-testing-library/issues/810)) ([9cc424e](https://github.com/erezrokah/aws-testing-library/commit/9cc424e1189d9ead84389ec7a2fc3bc85a0bc441))
+* **deps:** update dependency aws-sdk to v2.1415.0 ([#815](https://github.com/erezrokah/aws-testing-library/issues/815)) ([f8c1d8b](https://github.com/erezrokah/aws-testing-library/commit/f8c1d8b1a21c02c074f49467479959a281393bc1))
+* **deps:** update dependency aws-sdk to v2.1430.0 ([#823](https://github.com/erezrokah/aws-testing-library/issues/823)) ([0971deb](https://github.com/erezrokah/aws-testing-library/commit/0971deb7ef97a39dd1aa9a68bbda449ecd5bafc6))
+* **deps:** update dependency aws-sdk to v2.1463.0 ([#845](https://github.com/erezrokah/aws-testing-library/issues/845)) ([095279d](https://github.com/erezrokah/aws-testing-library/commit/095279d332daeb684fa2c15d7edc866ccaf1cee5))
+* **deps:** update dependency aws-sdk to v2.1467.0 ([#850](https://github.com/erezrokah/aws-testing-library/issues/850)) ([a358b38](https://github.com/erezrokah/aws-testing-library/commit/a358b387c192793a112908d7753ebdbf5f0bb459))
+* **deps:** update dependency aws-sdk to v2.1472.0 ([#854](https://github.com/erezrokah/aws-testing-library/issues/854)) ([e84193f](https://github.com/erezrokah/aws-testing-library/commit/e84193f0eaf0eddb01816a9774e43e8cdd0f7941))
+* **deps:** update dependency aws-sdk to v2.1473.0 ([#858](https://github.com/erezrokah/aws-testing-library/issues/858)) ([4be75e9](https://github.com/erezrokah/aws-testing-library/commit/4be75e925e8fc23a0d6187e0ac37e143ada2470c))
+* **deps:** update dependency aws-sdk to v2.1525.0 ([#883](https://github.com/erezrokah/aws-testing-library/issues/883)) ([498b1ee](https://github.com/erezrokah/aws-testing-library/commit/498b1eee4d65e9b34c3844f891417f0abc96be04))
+* **deps:** update dependency aws-sdk to v2.1528.0 ([#886](https://github.com/erezrokah/aws-testing-library/issues/886)) ([505e35a](https://github.com/erezrokah/aws-testing-library/commit/505e35a826447691e5bdc18652cb94a58c64e309))
+* **deps:** update dependency aws-sdk to v2.1531.0 ([#891](https://github.com/erezrokah/aws-testing-library/issues/891)) ([780b2ba](https://github.com/erezrokah/aws-testing-library/commit/780b2ba45ef40cca46400b6da9bce40e25f0f13b))
+* **deps:** update dependency aws-sdk to v2.1540.0 ([#897](https://github.com/erezrokah/aws-testing-library/issues/897)) ([6baaacd](https://github.com/erezrokah/aws-testing-library/commit/6baaacdb525fd2b319ebed382bbe0998deae6b92))
+* **deps:** update dependency aws-sdk to v2.1579.0 ([#909](https://github.com/erezrokah/aws-testing-library/issues/909)) ([4d947af](https://github.com/erezrokah/aws-testing-library/commit/4d947af28cb179033601c09625180ed3c409db80))
+* **deps:** update dependency aws-sdk to v2.1692.0 ([#922](https://github.com/erezrokah/aws-testing-library/issues/922)) ([ea6a389](https://github.com/erezrokah/aws-testing-library/commit/ea6a389145bfbd6880ec5a3ba7bb5e823644c06b))
+* **deps:** update dependency axios to ^0.28.0 [security] ([#866](https://github.com/erezrokah/aws-testing-library/issues/866)) ([19ccda4](https://github.com/erezrokah/aws-testing-library/commit/19ccda43922a46d467c8ceb3f2e80a2ae9c49e09))
+* **deps:** update dependency axios to ^0.29.0 ([#923](https://github.com/erezrokah/aws-testing-library/issues/923)) ([1f097b7](https://github.com/erezrokah/aws-testing-library/commit/1f097b73dba6258220d5b2add0643a769c341cfa))
+* **deps:** update dependency axios to ^0.30.0 [security] ([#932](https://github.com/erezrokah/aws-testing-library/issues/932)) ([f925738](https://github.com/erezrokah/aws-testing-library/commit/f925738f88f5a1f73a36f06b1cb8b6193e4e0c9d))
+* **deps:** update dependency axios to v0.28.1 ([#914](https://github.com/erezrokah/aws-testing-library/issues/914)) ([bee1c52](https://github.com/erezrokah/aws-testing-library/commit/bee1c5281a967dd1537ef696d5f7b099c765ff98))
+* **deps:** update dependency uuid to v9.0.1 ([#841](https://github.com/erezrokah/aws-testing-library/issues/841)) ([86f988e](https://github.com/erezrokah/aws-testing-library/commit/86f988e2eb17bbbf758a6fbeaa545031bcf1fc8c))
+
+## [4.0.6](https://github.com/erezrokah/aws-testing-library/compare/v4.0.5...v4.0.6) (2023-02-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1286.0 ([#757](https://github.com/erezrokah/aws-testing-library/issues/757)) ([33aac6d](https://github.com/erezrokah/aws-testing-library/commit/33aac6d9c16f9baf6e764ad4cad0be5d9e03066d))
+* **deps:** update dependency aws-sdk to v2.1295.0 ([#764](https://github.com/erezrokah/aws-testing-library/issues/764)) ([5dcc919](https://github.com/erezrokah/aws-testing-library/commit/5dcc91964399ea9d6923bfad6ddcfaa2a4a15e8a))
+* **deps:** update dependency aws-sdk to v2.1304.0 ([#767](https://github.com/erezrokah/aws-testing-library/issues/767)) ([3a97baa](https://github.com/erezrokah/aws-testing-library/commit/3a97baa799dd9324906cde734d29f3568927cc43))
+* **deps:** update dependency aws-sdk to v2.1309.0 ([#771](https://github.com/erezrokah/aws-testing-library/issues/771)) ([405f7df](https://github.com/erezrokah/aws-testing-library/commit/405f7df7c91d233dc7fe6218bd5ffdd36e4d1147))
+
+## [4.0.5](https://github.com/erezrokah/aws-testing-library/compare/v4.0.4...v4.0.5) (2022-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1267.0 ([#740](https://github.com/erezrokah/aws-testing-library/issues/740)) ([2929b60](https://github.com/erezrokah/aws-testing-library/commit/2929b60ed42d5a6d07018b7d1107238cb6179d63))
+* **deps:** update dependency aws-sdk to v2.1272.0 ([#747](https://github.com/erezrokah/aws-testing-library/issues/747)) ([8edfb79](https://github.com/erezrokah/aws-testing-library/commit/8edfb79d470cec5145aedbd03ffa9d63574035d2))
+* **deps:** update dependency aws-sdk to v2.1277.0 ([#751](https://github.com/erezrokah/aws-testing-library/issues/751)) ([3649ccd](https://github.com/erezrokah/aws-testing-library/commit/3649ccdf7bbae9cd9ffe6ab9cd10b6c34c501ad3))
+* **deps:** update dependency aws-sdk to v2.1282.0 ([#753](https://github.com/erezrokah/aws-testing-library/issues/753)) ([9347f5c](https://github.com/erezrokah/aws-testing-library/commit/9347f5c9634ce3965fb3eeb3c5235176659dce24))
+
+## [4.0.4](https://github.com/erezrokah/aws-testing-library/compare/v4.0.3...v4.0.4) (2022-11-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1261.0 ([#736](https://github.com/erezrokah/aws-testing-library/issues/736)) ([dba1c0b](https://github.com/erezrokah/aws-testing-library/commit/dba1c0bfce5e792c11748d6775b99a858e91d34d))
+
+## [4.0.3](https://github.com/erezrokah/aws-testing-library/compare/v4.0.2...v4.0.3) (2022-11-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1253.0 ([#728](https://github.com/erezrokah/aws-testing-library/issues/728)) ([b0348c6](https://github.com/erezrokah/aws-testing-library/commit/b0348c621399207166c57226c7fb1e51086ef0fe))
+
+## [4.0.2](https://github.com/erezrokah/aws-testing-library/compare/v4.0.1...v4.0.2) (2022-11-07)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1248.0 ([#722](https://github.com/erezrokah/aws-testing-library/issues/722)) ([429a9a7](https://github.com/erezrokah/aws-testing-library/commit/429a9a7f3864c825feecc310d2861aef9c620178))
+
+## [4.0.1](https://github.com/erezrokah/aws-testing-library/compare/v4.0.0...v4.0.1) (2022-11-05)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1246.0 ([#715](https://github.com/erezrokah/aws-testing-library/issues/715)) ([c9ba7cf](https://github.com/erezrokah/aws-testing-library/commit/c9ba7cfd7cc950b651ee1c0a00f86858363b2f25))
+
+## [4.0.0](https://github.com/erezrokah/aws-testing-library/compare/v3.0.2...v4.0.0) (2022-10-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* require Node.js 16.10.0 as 12,14 are EOF/Nearing EOF. This is a first step in moving to a pure ESM package. If you're already running on Node.js >= 16.10.0 this shouldn't be breaking for you, as the library is still compiled to commonJS
+
+### Miscellaneous Chores
+
+* require Node.js 16 ([#711](https://github.com/erezrokah/aws-testing-library/issues/711)) ([69458cc](https://github.com/erezrokah/aws-testing-library/commit/69458ccac76e55c3f461004de00fd799c6146697))
+
+## [3.0.2](https://github.com/erezrokah/aws-testing-library/compare/v3.0.1...v3.0.2) (2022-10-29)
+
+
+### Bug Fixes
+
+* revert "fix(deps): update dependency axios to v1 ([#692](https://github.com/erezrokah/aws-testing-library/issues/692))" ([#709](https://github.com/erezrokah/aws-testing-library/issues/709)) ([53773a9](https://github.com/erezrokah/aws-testing-library/commit/53773a9eb38897e9ca465252428d08c5636cb89a))
+
+## [3.0.1](https://github.com/erezrokah/aws-testing-library/compare/v3.0.0...v3.0.1) (2022-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency aws-sdk to v2.1238.0 ([#706](https://github.com/erezrokah/aws-testing-library/issues/706)) ([356b677](https://github.com/erezrokah/aws-testing-library/commit/356b677bf88ba92224024aef6c00bb18d30aa221))
+* **deps:** update dependency axios to v1 ([#692](https://github.com/erezrokah/aws-testing-library/issues/692)) ([ec6f5e9](https://github.com/erezrokah/aws-testing-library/commit/ec6f5e9103e83657cf16b6838a2bb402c7776361))
+
 ## [3.0.0](https://github.com/erezrokah/aws-testing-library/compare/v2.1.7...v3.0.0) (2022-10-21)
 
 
 ### ⚠ BREAKING CHANGES
 
-* The filter pattern to match CloudWatch Logs is now passed without modifications to the AWS API. If you're using the Jest `toHaveLog` or Chai `to.have.log` matchers you might need to quote your pattern, e.g. `toHaveLog(pattern) -> toHaveLog("${pattern}")` or `to.have.log(pattern) -> to.have.log("${pattern}")` to support special characters
+* The filter pattern to match CloudWatch Logs is now passed without modifications to the AWS API. If you're using the Jest `toHaveLog` or Chai `to.have.log` matchers you might need to quote your pattern, e.g. ``toHaveLog(pattern) -> toHaveLog(`"${pattern}"`)`` or ``to.have.log(pattern) -> to.have.log(`"${pattern}"`)`` to support special characters
 
 ### Bug Fixes
 
